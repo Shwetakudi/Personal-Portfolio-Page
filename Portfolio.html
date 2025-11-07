@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shweta - Portfolio</title>
+  <meta name="description" content="Portfolio of Shweta - Computer Science Student, Web Developer, and Cloud Enthusiast" />
+  <meta name="author" content="Shweta" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      cursor: none; /* Hide default cursor */
+    }
+
+    :root {
+      --accent: #00bfa6;
+      --background: #ffffff;
+      --foreground: #1a1a1a;
+      --muted: #f8fafc;
+      --border: #e5e7eb;
+      --card: #ffffff;
+      --radius: 0.75rem;
+    }
+
+    .dark {
+      --accent: #00e5be;
+      --background: #0d1117;
+      --foreground: #e6edf3;
+      --muted: #161b22;
+      --border: #30363d;
+      --card: #161b22;
+    }
+
+    body {
+      font-family: "Poppins", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      transition: background-color 0.3s, color 0.3s;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Glowing Dot Cursor */
+    .cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: transform 0.05s ease-out, opacity 0.2s ease;
+      box-shadow: 0 0 15px var(--accent), 0 0 40px var(--accent);
+      opacity: 0.8;
+      z-index: 9999;
+    }
+
+    .cursor.active {
+      width: 20px;
+      height: 20px;
+      opacity: 0.4;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background-color: var(--card);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--foreground);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .dark-mode-toggle {
+      background: none;
+      border: none;
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 1.3rem;
+      transition: transform 0.2s;
+    }
+
+    .dark-mode-toggle:hover {
+      transform: rotate(15deg);
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, var(--background), var(--muted));
+      text-align: center;
+      padding: 6rem 1rem 3rem;
+      transition: background 0.3s;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-bottom: 1rem;
+      color: var(--foreground);
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.8rem 1.8rem;
+      border-radius: var(--radius);
+      border: 2px solid var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #00a88f;
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    .social-links {
+      margin-top: 2rem;
+    }
+
+    .social-links a {
+      color: var(--accent);
+      margin: 0 0.6rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .social-links a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      padding: 5rem 1rem;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2.4rem;
+      margin-bottom: 2.5rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .about-content,
+    .contact-form {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .skills-grid,
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .skill-category,
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .skill-category:hover,
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .skill-tag {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #fff;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin: 0.25rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--foreground);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Glowing Dot Cursor -->
+  <div class="cursor" id="cursor"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-logo">Shweta</div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button class="dark-mode-toggle" id="darkModeToggle">🌙</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Hi, I'm Shweta 👋</h1>
+    <p>Computer Science Engineering Student | Web Developer | Cloud Enthusiast</p>
+    <p>Turning ideas into innovative, smart, and user-friendly applications.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn btn-primary">Get In Touch</a>
+      <a href="https://drive.google.com/file/d/1MzO2ACpPE7_jy7ru97ve5gV-EMA39tBZ/view?usp=drive_link" target="_blank" class="btn btn-outline">View Resume</a>
+    </div>
+    <div class="social-links">
+      <a href="https://github.com/Shwetakudi" target="_blank">GitHub</a> |
+      <a href="https://www.linkedin.com/in/shweta-kudi-03a38a2a0" target="_blank">LinkedIn</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about-content">
+      <p>I'm a Computer Science and Engineering undergraduate at ATME College of Engineering, Mysuru. I'm passionate about cloud computing, web technologies, and AI-based automation.</p>
+      <p>Certified in Data Engineering with AWS, I enjoy developing intelligent systems that solve real-world challenges efficiently and effectively.</p>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <h3>Programming</h3>
+        <div><span class="skill-tag">C</span><span class="skill-tag">C++</span><span class="skill-tag">Java</span><span class="skill-tag">Python</span><span class="skill-tag">SQL</span></div>
+      </div>
+      <div class="skill-category">
+        <h3>Web Technologies</h3>
+        <div><span class="skill-tag">HTML</span><span class="skill-tag">CSS</span><span class="skill-tag">JavaScript</span></div>
+      </div>
+      <div class="skill-category">
+        <h3>Cloud & Tools</h3>
+        <div><span class="skill-tag">AWS</span><span class="skill-tag">GCP</span><span class="skill-tag">Git</span><span class="skill-tag">VS Code</span><span class="skill-tag">Eclipse</span><span class="skill-tag">IntelliJ IDEA</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <h3>AI-Powered Public Transportation Complaint Management System</h3>
+        <p><strong>Tools:</strong> Flutter, Node.js, MongoDB, YOLOv8, NLP</p>
+      </div>
+      <div class="project-card">
+        <h3>LernifyAI – AI-driven E-Learning Platform</h3>
+        <p><strong>Tools:</strong> HTML, CSS, JavaScript, Firebase</p>
+      </div>
+      <div class="project-card">
+        <h3>Web Biometric Authentication System</h3>
+        <p><strong>Tools:</strong> HTML, CSS, JavaScript, Biometric APIs</p>
+      </div>
+      <div class="project-card">
+        <h3>To-Do List App</h3>
+        <p><strong>Tools:</strong> HTML, CSS, JavaScript</p>
+      </div>
+      <div class="project-card">
+        <h3>Weather Info Card</h3>
+        <p><strong>Tools:</strong> HTML, CSS, JavaScript</p>
+      </div>
+      <div class="project-card">
+        <h3>Student Grade Management</h3>
+        <p><strong>Tools:</strong> Java</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <div class="contact-form">
+      <p><strong>Email:</strong> <a href="mailto:swethakudi832@gmail.com">swethakudi832@gmail.com</a></p>
+      <p><strong>Phone:</strong> <a href="tel:+918495001965">+91 84950 01965</a></p>
+      <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/shweta-kudi-03a38a2a0" target="_blank">linkedin.com/in/shweta-kudi-03a38a2a0</a></p>
+      <p><strong>GitHub:</strong> <a href="https://github.com/Shwetakudi" target="_blank">github.com/Shwetakudi</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© <span id="year"></span> Shweta. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Dark Mode Toggle
+    const toggle = document.getElementById("darkModeToggle");
+    toggle.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      toggle.textContent = document.documentElement.classList.contains("dark") ? "☀️" : "🌙";
+    });
+
+    // Glowing Cursor
+    const cursor = document.getElementById("cursor");
+    document.addEventListener("mousemove", (e) => {
+      cursor.style.left = e.clientX + "px";
+      cursor.style.top = e.clientY + "px";
+    });
+    document.addEventListener("mousedown", () => cursor.classList.add("active"));
+    document.addEventListener("mouseup", () => cursor.classList.remove("active"));
+  </script>
+</body>
+</html>
